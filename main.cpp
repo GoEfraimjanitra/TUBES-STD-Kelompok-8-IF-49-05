@@ -12,6 +12,7 @@ int main(){
     adrNodePekerjaan rootK = nullptr;
     adrNodePelamar rootU = nullptr;   // BST urutan umur, lalu nama
     int opsi = 0, subOpsi, gaji, umur;
+    int n, i;                         // [UBAH] tambahan: jumlah data dan counter loop
     adrPelamar p;
     adrPekerjaan q;
     string namaPelamar, namaPekerjaan, pendidikan, keahlian, perusahaan;
@@ -105,45 +106,69 @@ int main(){
             }
 
             if (subOpsi == 1) {
-                cout << "Nama pelamar : ";
-                cin >> namaPelamar;
-                if (findBSTPelamar(rootP, namaPelamar) != nullptr) {
-                    cout << "Nama pelamar sudah ada\n";
-                } else {
-                    cout << "Tingkat pendidikan (SMA/S1/S2/S3) : ";
-                    cin >> pendidikan;
-                    while (pendidikan != "SMA" && pendidikan != "S1" && pendidikan != "S2" && pendidikan != "S3") {
-                        cout << "Invalid, masukkan ulang (SMA/S1/S2/S3) : ";
+                // [UBAH] minta jumlah dulu, lalu isi bagian lama dibungkus for
+                cout << "Jumlah pelamar yang ingin ditambah : ";
+                cin >> n;
+                while (n < 1) {
+                    cout << "Jumlah minimal 1, masukkan ulang : ";
+                    cin >> n;
+                }
+                cout << endl;
+
+                for (i = 1; i <= n; i++) {                       // [UBAH] loop
+                    cout << "--- Pelamar ke-" << i << " dari " << n << " ---\n";   // [UBAH]
+                    cout << "Nama pelamar : ";
+                    cin >> namaPelamar;
+                    if (findBSTPelamar(rootP, namaPelamar) != nullptr) {
+                        cout << "Nama pelamar sudah ada\n";
+                    } else {
+                        cout << "Tingkat pendidikan (SMA/S1/S2/S3) : ";
                         cin >> pendidikan;
+                        while (pendidikan != "SMA" && pendidikan != "S1" && pendidikan != "S2" && pendidikan != "S3") {
+                            cout << "Invalid, masukkan ulang (SMA/S1/S2/S3) : ";
+                            cin >> pendidikan;
+                        }
+                        cout << "Keahlian : ";
+                        cin >> keahlian;
+                        cout << "Umur : ";
+                        cin >> umur;
+                        p = createElemenPelamar(namaPelamar, pendidikan, keahlian, umur);
+                        addPelamar(Lp, p);
+                        insertBSTPelamar(rootP, p);
+                        insertBSTUmurPelamar(rootU, p);
+                        cout << "Pelamar ditambahkan\n";
                     }
-                    cout << "Keahlian : ";
-                    cin >> keahlian;
-                    cout << "Umur : ";
-                    cin >> umur;
-                    p = createElemenPelamar(namaPelamar, pendidikan, keahlian, umur);
-                    addPelamar(Lp, p);
-                    insertBSTPelamar(rootP, p);
-                    insertBSTUmurPelamar(rootU, p);   // tambahan
-                    cout << "Pelamar ditambahkan\n";
-                }
-                cout << endl;
+                    cout << endl;
+                }                                                // [UBAH] akhir loop
             } else if (subOpsi == 2) {
-                cout << "Nama pekerjaan : ";
-                cin >> namaPekerjaan;
-                if (findBSTPekerjaan(rootK, namaPekerjaan) != nullptr) {
-                    cout << "Nama pekerjaan sudah ada\n";
-                } else {
-                    cout << "Nama perusahaan : ";
-                    cin >> perusahaan;
-                    cout << "Gaji (x1.000) : ";
-                    cin >> gaji;
-                    gaji = gaji * 1000;
-                    q = createElemenPekerjaan(namaPekerjaan, perusahaan, gaji);
-                    addPekerjaan(Lpk, q);
-                    insertBSTPekerjaan(rootK, q);
-                    cout << "Lowongan ditambahkan\n";
+                // [UBAH] sama: minta jumlah, lalu bungkus dengan for
+                cout << "Jumlah lowongan yang ingin ditambah : ";
+                cin >> n;
+                while (n < 1) {
+                    cout << "Jumlah minimal 1, masukkan ulang : ";
+                    cin >> n;
                 }
                 cout << endl;
+
+                for (i = 1; i <= n; i++) {                       // [UBAH] loop
+                    cout << "--- Lowongan ke-" << i << " dari " << n << " ---\n";  // [UBAH]
+                    cout << "Nama pekerjaan : ";
+                    cin >> namaPekerjaan;
+                    if (findBSTPekerjaan(rootK, namaPekerjaan) != nullptr) {
+                        cout << "Nama pekerjaan sudah ada\n";
+                    } else {
+                        cout << "Nama perusahaan : ";
+                        cin >> perusahaan;
+                        cout << "Gaji (x1.000) : ";
+                        cin >> gaji;
+                        gaji = gaji * 1000;
+                        q = createElemenPekerjaan(namaPekerjaan, perusahaan, gaji);
+                        addPekerjaan(Lpk, q);
+                        insertBSTPekerjaan(rootK, q);
+                        cout << "Lowongan ditambahkan\n";
+                    }
+                    cout << endl;
+                }                                                // [UBAH] akhir loop
             }
 
         } else if (opsi == 3) {
@@ -197,7 +222,7 @@ int main(){
             } else if (adaLamaranPelamar(Lr, p)) {
                 cout << "Pelamar masih punya lamaran, tidak bisa dihapus\n";
             } else {
-                rootU = deleteBSTUmurPelamar(rootU, p);          // tambahan, harus paling atas
+                rootU = deleteBSTUmurPelamar(rootU, p);          // harus paling atas
                 rootP = deleteBSTPelamar(rootP, namaPelamar);
                 deletePelamar(Lp, namaPelamar);                  // tetap terakhir (free p)
                 cout << "Pelamar dihapus\n";
@@ -205,16 +230,28 @@ int main(){
             cout << endl;
 
         } else if (opsi == 5) {
-            cout << "Nama pelamar : ";
-            cin >> namaPelamar;
-            cout << "Nama pekerjaan : ";
-            cin >> namaPekerjaan;
-            if (findBSTPelamar(rootP, namaPelamar) == nullptr || findBSTPekerjaan(rootK, namaPekerjaan) == nullptr) {
-                cout << "Pelamar atau pekerjaan tidak ditemukan\n";
-            } else {
-                addRelasi(Lr, Lp, Lpk, namaPelamar, namaPekerjaan);
+            // [UBAH] minta jumlah relasi, lalu bungkus dengan for
+            cout << "Jumlah relasi yang ingin ditambah : ";
+            cin >> n;
+            while (n < 1) {
+                cout << "Jumlah minimal 1, masukkan ulang : ";
+                cin >> n;
             }
             cout << endl;
+
+            for (i = 1; i <= n; i++) {                           // [UBAH] loop
+                cout << "--- Relasi ke-" << i << " dari " << n << " ---\n";        // [UBAH]
+                cout << "Nama pelamar : ";
+                cin >> namaPelamar;
+                cout << "Nama pekerjaan : ";
+                cin >> namaPekerjaan;
+                if (findBSTPelamar(rootP, namaPelamar) == nullptr || findBSTPekerjaan(rootK, namaPekerjaan) == nullptr) {
+                    cout << "Pelamar atau pekerjaan tidak ditemukan\n";
+                } else {
+                    addRelasi(Lr, Lp, Lpk, namaPelamar, namaPekerjaan);
+                }
+                cout << endl;
+            }                                                    // [UBAH] akhir loop
 
         }
     }

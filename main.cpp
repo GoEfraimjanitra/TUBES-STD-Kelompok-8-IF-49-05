@@ -10,6 +10,7 @@ int main(){
     ListRelasi Lr;
     adrNodePelamar rootP = nullptr;
     adrNodePekerjaan rootK = nullptr;
+    adrNodePelamar rootU = nullptr;   // BST urutan umur, lalu nama
     int opsi = 0, subOpsi, gaji, umur;
     adrPelamar p;
     adrPekerjaan q;
@@ -49,7 +50,7 @@ int main(){
             cout << "|  3. View pekerjaan (urutan input)              |\n";
             cout << "|  4. View pekerjaan (terurut nama, BST)         |\n";
             cout << "|  5. View relasi                                |\n";
-            cout << "|  6. View pelamar (urutan umur)                 |\n";
+            cout << "|  6. View pelamar (urutan umur, lalu nama)      |\n";
             cout << "Pilihan : ";
             cin >> subOpsi;
             cout << endl;
@@ -63,18 +64,30 @@ int main(){
             if (subOpsi == 1) {
                 printListPelamar(Lp);
             } else if (subOpsi == 2) {
-                inorderBSTPelamar(rootP);
+                if (rootP == nullptr) {
+                    cout << "List kosong.\n";
+                } else {
+                    inorderBSTPelamar(rootP);
+                }
                 cout << endl;
             } else if (subOpsi == 3) {
                 printListPekerjaan(Lpk);
             } else if (subOpsi == 4) {
-                inorderBSTPekerjaan(rootK);
+                if (rootK == nullptr) {
+                    cout << "List kosong.\n";
+                } else {
+                    inorderBSTPekerjaan(rootK);
+                }
                 cout << endl;
             } else if (subOpsi == 5) {
                 printListRelasi(Lr);
             } else if (subOpsi == 6) {
-                urutUmurPelamar(Lp);
-                printListPelamar(Lp);
+                if (rootU == nullptr) {
+                    cout << "List kosong.\n";
+                } else {
+                    inorderBSTPelamar(rootU);
+                }
+                cout << endl;
             }
 
         } else if (opsi == 2) {
@@ -110,6 +123,7 @@ int main(){
                     p = createElemenPelamar(namaPelamar, pendidikan, keahlian, umur);
                     addPelamar(Lp, p);
                     insertBSTPelamar(rootP, p);
+                    insertBSTUmurPelamar(rootU, p);   // tambahan
                     cout << "Pelamar ditambahkan\n";
                 }
                 cout << endl;
@@ -183,8 +197,9 @@ int main(){
             } else if (adaLamaranPelamar(Lr, p)) {
                 cout << "Pelamar masih punya lamaran, tidak bisa dihapus\n";
             } else {
+                rootU = deleteBSTUmurPelamar(rootU, p);          // tambahan, harus paling atas
                 rootP = deleteBSTPelamar(rootP, namaPelamar);
-                deletePelamar(Lp, namaPelamar);
+                deletePelamar(Lp, namaPelamar);                  // tetap terakhir (free p)
                 cout << "Pelamar dihapus\n";
             }
             cout << endl;

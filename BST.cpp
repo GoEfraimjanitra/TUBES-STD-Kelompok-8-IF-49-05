@@ -166,3 +166,55 @@ void inorderBSTPekerjaan(adrNodePekerjaan root){
         cout << "List kosong.\n";
     }
 }
+
+bool lebihKecilPelamar(adrPelamar a, adrPelamar b){
+    bool hasil;
+    if (a->info.umur != b->info.umur) {
+        hasil = a->info.umur < b->info.umur;
+    } else {
+        hasil = a->info.nama < b->info.nama;
+    }
+    return hasil;
+}
+
+void insertBSTUmurPelamar(adrNodePelamar &root, adrPelamar p){
+    if (root == nullptr) {
+        root = new nodePelamar;
+        root->data = p;
+        root->left = nullptr;
+        root->right = nullptr;
+    } else if (lebihKecilPelamar(p, root->data)) {
+        insertBSTUmurPelamar(root->left, p);
+    } else if (lebihKecilPelamar(root->data, p)) {
+        insertBSTUmurPelamar(root->right, p);
+    }
+}
+
+adrNodePelamar deleteBSTUmurPelamar(adrNodePelamar root, adrPelamar p){
+    adrNodePelamar temp;
+    if (root != nullptr) {
+        if (lebihKecilPelamar(p, root->data)) {
+            root->left = deleteBSTUmurPelamar(root->left, p);
+        } else if (lebihKecilPelamar(root->data, p)) {
+            root->right = deleteBSTUmurPelamar(root->right, p);
+        } else {
+            if (root->left == nullptr && root->right == nullptr) {
+                delete root;
+                root = nullptr;
+            } else if (root->right == nullptr) {
+                temp = root;
+                root = root->left;
+                delete temp;
+            } else if (root->left == nullptr) {
+                temp = root;
+                root = root->right;
+                delete temp;
+            } else {
+                temp = minBSTPelamar(root->right);
+                root->data = temp->data;
+                root->right = deleteBSTUmurPelamar(root->right, temp->data);
+            }
+        }
+    }
+    return root;
+}

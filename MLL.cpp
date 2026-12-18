@@ -133,9 +133,9 @@ void deletePelamar(ListPelamar &L, string nama){
     adrPelamar p, q;
     p = cariPelamar(L, nama);
     if (p == nullptr) {
-        cout << "Pelamar tidak ditemukan\n";
-    }
-    if (p == L.first) {
+        cout << "Pelamar tidak ditemukan\n";  
+    }                                          
+    if (p == L.first) {                        
         L.first = p->next;
     } else {
         adrPelamar q = L.first;

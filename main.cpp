@@ -10,9 +10,9 @@ int main(){
     ListRelasi Lr;
     adrNodePelamar rootP = nullptr;
     adrNodePekerjaan rootK = nullptr;
-    adrNodePelamar rootU = nullptr;   // BST urutan umur, lalu nama
+    adrNodePelamar rootU = nullptr;
     int opsi = 0, subOpsi, gaji, umur;
-    int n, i;                         // [UBAH] tambahan: jumlah data dan counter loop
+    int n, i;
     adrPelamar p;
     adrPekerjaan q;
     string namaPelamar, namaPekerjaan, pendidikan, keahlian, perusahaan;
@@ -27,10 +27,10 @@ int main(){
         cout << "|             Perusahaan Gagak Berdansa          |\n";
         cout << " ------------------------------------------------\n";
         cout << "|                                                |\n";
-        cout << "|  1. View list pelamar / pekerjaan / relasi     |\n";
-        cout << "|  2. Tambah pelamar / lowongan pekerjaan        |\n";
-        cout << "|  3. Cari pelamar / lowongan pekerjaan          |\n";
-        cout << "|  4. Hapus pelamar                              |\n";
+        cout << "|  1. Menu View                                  |\n";
+        cout << "|  2. Menu tambah data                           |\n";
+        cout << "|  3. Menu Searching                             |\n";
+        cout << "|  4. Menu Delete                                |\n";
         cout << "|  5. Tambah relasi                              |\n";
         cout << "|  6. Exit                                       |\n";
         cout << " ------------------------------------------------\n";
@@ -46,12 +46,14 @@ int main(){
         cout << endl;
 
         if (opsi == 1) {
+            cout << " ------------------------------------------------\n";
             cout << "|  1. View pelamar (urutan input)                |\n";
             cout << "|  2. View pelamar (terurut nama, BST)           |\n";
             cout << "|  3. View pekerjaan (urutan input)              |\n";
             cout << "|  4. View pekerjaan (terurut nama, BST)         |\n";
             cout << "|  5. View relasi                                |\n";
             cout << "|  6. View pelamar (urutan umur, lalu nama)      |\n";
+            cout << " ------------------------------------------------\n";
             cout << "Pilihan : ";
             cin >> subOpsi;
             cout << endl;
@@ -68,7 +70,9 @@ int main(){
                 if (rootP == nullptr) {
                     cout << "List kosong.\n";
                 } else {
+                    cout << "---------------------------------------------------\n";
                     inorderBSTPelamar(rootP);
+                    cout << "---------------------------------------------------\n";
                 }
                 cout << endl;
             } else if (subOpsi == 3) {
@@ -77,7 +81,9 @@ int main(){
                 if (rootK == nullptr) {
                     cout << "List kosong.\n";
                 } else {
+                    cout << "----------------------------------------------\n";
                     inorderBSTPekerjaan(rootK);
+                    cout << "----------------------------------------------\n";
                 }
                 cout << endl;
             } else if (subOpsi == 5) {
@@ -92,8 +98,10 @@ int main(){
             }
 
         } else if (opsi == 2) {
+            cout << " ------------------------------------------------\n";
             cout << "|  1. Tambah pelamar                             |\n";
             cout << "|  2. Tambah lowongan pekerjaan                  |\n";
+            cout << " ------------------------------------------------\n";
             cout << "Pilihan : ";
             cin >> subOpsi;
             cout << endl;
@@ -106,7 +114,6 @@ int main(){
             }
 
             if (subOpsi == 1) {
-                // [UBAH] minta jumlah dulu, lalu isi bagian lama dibungkus for
                 cout << "Jumlah pelamar yang ingin ditambah : ";
                 cin >> n;
                 while (n < 1) {
@@ -115,8 +122,8 @@ int main(){
                 }
                 cout << endl;
 
-                for (i = 1; i <= n; i++) {                       // [UBAH] loop
-                    cout << "--- Pelamar ke-" << i << " dari " << n << " ---\n";   // [UBAH]
+                for (i = 1; i <= n; i++) {
+                    cout << "Input ke-" << i << "\n";
                     cout << "Nama pelamar : ";
                     cin >> namaPelamar;
                     if (findBSTPelamar(rootP, namaPelamar) != nullptr) {
@@ -139,9 +146,8 @@ int main(){
                         cout << "Pelamar ditambahkan\n";
                     }
                     cout << endl;
-                }                                                // [UBAH] akhir loop
+                }
             } else if (subOpsi == 2) {
-                // [UBAH] sama: minta jumlah, lalu bungkus dengan for
                 cout << "Jumlah lowongan yang ingin ditambah : ";
                 cin >> n;
                 while (n < 1) {
@@ -150,8 +156,8 @@ int main(){
                 }
                 cout << endl;
 
-                for (i = 1; i <= n; i++) {                       // [UBAH] loop
-                    cout << "--- Lowongan ke-" << i << " dari " << n << " ---\n";  // [UBAH]
+                for (i = 1; i <= n; i++) {
+                    cout << "Input ke-" << i << "\n";
                     cout << "Nama pekerjaan : ";
                     cin >> namaPekerjaan;
                     if (findBSTPekerjaan(rootK, namaPekerjaan) != nullptr) {
@@ -168,12 +174,14 @@ int main(){
                         cout << "Lowongan ditambahkan\n";
                     }
                     cout << endl;
-                }                                                // [UBAH] akhir loop
+                }
             }
 
         } else if (opsi == 3) {
+            cout << " ------------------------------------------------\n";
             cout << "|  1. Cari pelamar                               |\n";
             cout << "|  2. Cari pekerjaan                             |\n";
+            cout << " ------------------------------------------------\n";
             cout << "Pilihan : ";
             cin >> subOpsi;
             cout << endl;
@@ -222,15 +230,14 @@ int main(){
             } else if (adaLamaranPelamar(Lr, p)) {
                 cout << "Pelamar masih punya lamaran, tidak bisa dihapus\n";
             } else {
-                rootU = deleteBSTUmurPelamar(rootU, p);          // harus paling atas
+                rootU = deleteBSTUmurPelamar(rootU, p);
                 rootP = deleteBSTPelamar(rootP, namaPelamar);
-                deletePelamar(Lp, namaPelamar);                  // tetap terakhir (free p)
+                deletePelamar(Lp, namaPelamar);
                 cout << "Pelamar dihapus\n";
             }
             cout << endl;
 
         } else if (opsi == 5) {
-            // [UBAH] minta jumlah relasi, lalu bungkus dengan for
             cout << "Jumlah relasi yang ingin ditambah : ";
             cin >> n;
             while (n < 1) {
@@ -239,8 +246,8 @@ int main(){
             }
             cout << endl;
 
-            for (i = 1; i <= n; i++) {                           // [UBAH] loop
-                cout << "--- Relasi ke-" << i << " dari " << n << " ---\n";        // [UBAH]
+            for (i = 1; i <= n; i++) {
+                cout << "--- Relasi ke-" << i << " dari " << n << " ---\n";
                 cout << "Nama pelamar : ";
                 cin >> namaPelamar;
                 cout << "Nama pekerjaan : ";
@@ -251,7 +258,7 @@ int main(){
                     addRelasi(Lr, Lp, Lpk, namaPelamar, namaPekerjaan);
                 }
                 cout << endl;
-            }                                                    // [UBAH] akhir loop
+            }
 
         }
     }

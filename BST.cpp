@@ -6,9 +6,9 @@ void insertBSTPelamar(adrNodePelamar &root, adrPelamar p){
         root->data = p;
         root->left = nullptr;
         root->right = nullptr;
-    } else if (p->info.nama < root->data->info.nama || p->info.umur < root->data->info.umur) {
+    } else if (p->info.nama < root->data->info.nama) {
         insertBSTPelamar(root->left, p);
-    } else if (p->info.nama > root->data->info.nama || p->info.umur > root->data->info.umur) {
+    } else if (p->info.nama > root->data->info.nama) {
         insertBSTPelamar(root->right, p);
     }
 }

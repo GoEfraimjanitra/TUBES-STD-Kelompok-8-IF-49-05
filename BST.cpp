@@ -160,8 +160,6 @@ void inorderBSTPekerjaan(adrNodePekerjaan root){
         cout << root->data->info.nama << " | " << root->data->info.perusahaan
              << " | " << root->data->info.gaji << endl;
         inorderBSTPekerjaan(root->right);
-    } else {
-        cout << "List kosong.\n";
     }
 }
 

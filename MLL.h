@@ -68,6 +68,5 @@ void printListRelasi(ListRelasi L);
 void showLamaranPelamar(ListRelasi Lr, adrPelamar p);
 void showLamaranPekerjaan(ListRelasi Lr, adrPekerjaan q);
 bool adaLamaranPelamar(ListRelasi Lr, adrPelamar p);
-void urutUmurPelamar(ListPelamar &L);
 
 #endif // MLL_H_INCLUDED

@@ -81,9 +81,17 @@ adrNodePelamar deleteBSTPelamar(adrNodePelamar root, string nama){
 }
 
 void inorderBSTPelamar(adrNodePelamar root){
+    cout.setf(ios::left);
     if (root != nullptr) {
         inorderBSTPelamar(root->left);
-        cout << root->data->info.nama << " | " << root->data->info.pendidikan << " | " << root->data->info.keahlian << " | " << root->data->info.umur << endl;
+        cout.width(15);
+        cout << root->data->info.nama << " | ";
+        cout.width(12);
+        cout << root->data->info.pendidikan << " | ";
+        cout.width(12);
+        cout << root->data->info.keahlian << " | ";
+        cout.width(2);
+        cout << root->data->info.umur << " | "<< endl;
         inorderBSTPelamar(root->right);
     }
 }
@@ -155,10 +163,15 @@ adrNodePekerjaan deleteBSTPekerjaan(adrNodePekerjaan root, string nama){
 }
 
 void inorderBSTPekerjaan(adrNodePekerjaan root){
+    cout.setf(ios::left);
     if (root != nullptr) {
         inorderBSTPekerjaan(root->left);
-        cout << root->data->info.nama << " | " << root->data->info.perusahaan
-             << " | " << root->data->info.gaji << endl;
+        cout.width(15);
+        cout << root->data->info.nama << " | ";
+        cout.width(12);
+        cout << root->data->info.perusahaan << " | ";
+        cout.width(12);
+        cout << root->data->info.gaji << " | " << endl;
         inorderBSTPekerjaan(root->right);
     }
 }

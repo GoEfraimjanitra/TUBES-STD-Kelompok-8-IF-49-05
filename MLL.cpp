@@ -95,7 +95,7 @@ adrPekerjaan cariPekerjaan(ListPekerjaan L, string nama){
 
 adrRelasi cariRelasi(ListRelasi L, adrPelamar p, adrPekerjaan q){
     adrRelasi r = L.first;
-    while (r != NULL && r->pelamar != p && r->pekerjaan != q){
+    while (r != nullptr && !(r->pelamar == p && r->pekerjaan == q)){
         r = r->next;
     }
     return r;

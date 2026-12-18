@@ -85,8 +85,6 @@ void inorderBSTPelamar(adrNodePelamar root){
         inorderBSTPelamar(root->left);
         cout << root->data->info.nama << " | " << root->data->info.pendidikan << " | " << root->data->info.keahlian << " | " << root->data->info.umur << endl;
         inorderBSTPelamar(root->right);
-    } else {
-        cout << "List kosong.\n";
     }
 }
 

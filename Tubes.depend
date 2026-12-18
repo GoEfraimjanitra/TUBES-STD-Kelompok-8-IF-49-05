@@ -1,0 +1,52 @@
+# depslib dependency file v1.0
+1795587055 source:d:\uts\tubes\main.cpp
+	<iostream>
+	"MLL.h"
+
+1795584227 d:\uts\tubes\mll.h
+	<iostream>
+	<string>
+
+1795587104 source:d:\uts\tubes\mll.cpp
+	"MLL.h"
+
+1796783015 source:c:\users\user\onedrive\pictures\struktur data c++\tubes\main.cpp
+	<iostream>
+	"MLL.h"
+	"BST.h"
+
+1796781684 c:\users\user\onedrive\pictures\struktur data c++\tubes\mll.h
+	<iostream>
+	<string>
+
+1796772268 c:\users\user\onedrive\pictures\struktur data c++\tubes\bst.h
+	<iostream>
+	<string>
+	"MLL.h"
+
+1796782097 source:c:\users\user\onedrive\pictures\struktur data c++\tubes\mll.cpp
+	"MLL.h"
+
+1796782560 source:c:\users\user\onedrive\pictures\struktur data c++\tubes\bst.cpp
+	"BST.h"
+
+1796795928 source:c:\users\amanda parahita p\downloads\tubes\bst.cpp
+	"BST.h"
+
+1796794770 c:\users\amanda parahita p\downloads\tubes\bst.h
+	<iostream>
+	<string>
+	"MLL.h"
+
+1796796670 c:\users\amanda parahita p\downloads\tubes\mll.h
+	<iostream>
+	<string>
+
+1796796747 source:c:\users\amanda parahita p\downloads\tubes\main.cpp
+	<iostream>
+	"MLL.h"
+	"BST.h"
+
+1796796545 source:c:\users\amanda parahita p\downloads\tubes\mll.cpp
+	"MLL.h"
+

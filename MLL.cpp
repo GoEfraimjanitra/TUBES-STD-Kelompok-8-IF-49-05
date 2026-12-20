@@ -1,10 +1,10 @@
 #include "MLL.h"
 
-void createListPelamar(ListPelamar &L) {
+void createListPelamar(ListPelamar &L){
     L.first = nullptr;
 }
 
-void createListPekerjaan(ListPekerjaan &L) {
+void createListPekerjaan(ListPekerjaan &L){
     L.first = nullptr;
 }
 
@@ -12,7 +12,7 @@ void createListRelasi(ListRelasi &L){
     L.first = nullptr;
 }
 
-adrPelamar createElemenPelamar(string nama, string pendidikan, string keahlian, int umur) {
+adrPelamar createElemenPelamar(string nama, string pendidikan, string keahlian, int umur){
     adrPelamar p = new elmPelamar;
     p->info.nama = nama;
     p->info.pendidikan = pendidikan;
@@ -22,7 +22,7 @@ adrPelamar createElemenPelamar(string nama, string pendidikan, string keahlian, 
     return p;
 }
 
-adrPekerjaan createElemenPekerjaan(string nama, string perusahaan, int gaji) {
+adrPekerjaan createElemenPekerjaan(string nama, string perusahaan, int gaji){
     adrPekerjaan p = new elmPekerjaan;
     p->info.nama = nama;
     p->info.perusahaan = perusahaan;
@@ -52,7 +52,7 @@ void addPelamar(ListPelamar &L, adrPelamar p){
     }
 }
 
-void addPekerjaan(ListPekerjaan &L, adrPekerjaan p) {
+void addPekerjaan(ListPekerjaan &L, adrPekerjaan p){
     if (L.first == nullptr) {
         L.first = p;
     } else {
@@ -64,7 +64,7 @@ void addPekerjaan(ListPekerjaan &L, adrPekerjaan p) {
     }
 }
 
-adrPelamar cariPelamar(ListPelamar L, string nama) {
+adrPelamar cariPelamar(ListPelamar L, string nama){
     bool ketemu = false;
     adrPelamar p;
     p = L.first;
@@ -80,7 +80,7 @@ adrPelamar cariPelamar(ListPelamar L, string nama) {
     }
     return nullptr;
 }
-adrPekerjaan cariPekerjaan(ListPekerjaan L, string nama) {
+adrPekerjaan cariPekerjaan(ListPekerjaan L, string nama){
     adrPekerjaan p;
     p = L.first;
     while (p != nullptr) {
@@ -149,35 +149,86 @@ void deletePelamar(ListPelamar &L, string nama){
     delete p;
 }
 
+void deletePekerjaan(ListPekerjaan &L, string nama){
+    adrPekerjaan p, q;
+    p = cariPekerjaan(L, nama);
+    if (p == nullptr) {
+        cout << "Pekerjaan tidak ditemukan\n";
+    } else {
+        if (p == L.first) {
+            L.first = p->next;
+        } else {
+            adrPekerjaan q = L.first;
+            while (q->next != p) {
+                q = q->next;
+            }
+            q->next = p->next;
+        }
+    }
+
+    delete p;
+}
+
+void deleteRelasi(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi &Lr, string namaPelamar, string namaPekerjaan){
+    adrPelamar p;
+    adrPekerjaan q;
+    adrRelasi r, s;
+    p = cariPelamar(Lp, namaPelamar);
+    q = cariPekerjaan(Lpk, namaPekerjaan);
+    r = cariRelasi(Lr, p, q);
+    if (r == nullptr) {
+        cout << "Relasi tidak ditemukan\n\n";
+    } else {
+        if (r == Lr.first) {
+            Lr.first = r->next;
+        } else {
+            s = Lr.first;
+            while (s->next != r) {
+                s = s->next;
+            }
+            s->next = r->next;
+        }
+        cout << "Relasi berhasil dihapus\n\n";
+    }
+
+    delete p;
+}
+
 void printListPelamar(ListPelamar L){
     adrPelamar p;
     p = L.first;
     cout.setf(ios::left);
 
     if (p == nullptr) {
-        cout << "List kosong.";
+        cout << "List kosong.\n";
     } else {
-        cout << "---------------------------------------------------\n";
+        cout << "-------------------------------------------------------\n";
+        cout.width(15);
+        cout << "Nama" << " | ";
+        cout.width(12);
+        cout << "Pendidikan" << " | ";
+        cout.width(12);
+        cout << "Keahlian" << " | ";
+        cout.width(6);
+        cout << "Umur" << " | \n";
+        cout << "-------------------------------------------------------\n";
         while (p != nullptr) {
             cout.width(15);
             cout << p->info.nama;
             cout << " | ";
-
             cout.width(12);
             cout << p->info.pendidikan;
             cout << " | ";
-
             cout.width(12);
             cout << p->info.keahlian;
             cout << " | ";
-
-            cout.width(2);
-            cout << p->info.umur << " | " <<endl;
+            cout.width(6);
+            cout << p->info.umur << " | \n";
 
             p = p->next;
         }
     }
-    cout << "---------------------------------------------------\n";
+    cout << "-------------------------------------------------------\n";
     cout << endl;
 }
 
@@ -186,9 +237,16 @@ void printListPekerjaan(ListPekerjaan L){
     p = L.first;
     cout.setf(ios::left);
     if (p == nullptr) {
-        cout << "List kosong.";
+        cout << "List kosong.\n";
     } else {
-         cout << "----------------------------------------------\n";
+        cout << "----------------------------------------------\n";
+        cout.width(15);
+        cout << "Nama" << " | ";
+        cout.width(12);
+        cout << "Pendidikan" << " | ";
+        cout.width(12);
+        cout << "Gaji" << " | \n";
+        cout << "----------------------------------------------\n";
         while (p != nullptr) {
             cout.width(15);
             cout << p->info.nama << " | ";
@@ -208,12 +266,31 @@ void printListPekerjaan(ListPekerjaan L){
 void printListRelasi(ListRelasi L) {
     adrRelasi p;
     p = L.first;
+    cout.setf(ios::left);
     if (p == nullptr) {
         cout << "List kosong.";
-    }
-    while (p != nullptr) {
-        cout << p->pelamar->info.nama << " | " << p->pekerjaan->info.nama << " | " << p->pekerjaan->info.gaji <<" | " << p->status << endl;
-        p = p->next;
+    } else {
+        cout << "-----------------------------------------------------------\n";
+        cout.width(15);
+        cout << "Nama" << " | ";
+        cout.width(12);
+        cout << "Pekerjaan" << " | ";
+        cout.width(12);
+        cout << "Gaji" << " | ";
+        cout.width(10);
+        cout << "Status" << " | \n";
+        cout << "-----------------------------------------------------------\n";
+        while (p != nullptr) {
+            cout.width(15);
+            cout << p->pelamar->info.nama << " | ";
+            cout.width(12);
+            cout << p->pekerjaan->info.nama << " | ";
+            cout.width(12);
+            cout << p->pekerjaan->info.gaji <<" | ";
+            cout.width(10);
+            cout << p->status << " | " << endl;
+            p = p->next;
+        }
     }
     cout << endl;
 }
@@ -264,4 +341,38 @@ bool adaLamaranPelamar(ListRelasi Lr, adrPelamar p){
         r = r->next;
     }
     return ada;
+}
+
+bool adaLamaranPekerjaan(ListRelasi Lr, adrPekerjaan p){
+    bool ada = false;
+    adrRelasi r = Lr.first;
+    while (r != nullptr && !ada) {
+        if (r->pekerjaan == p) {
+            ada = true;
+        }
+        r = r->next;
+    }
+    return ada;
+}
+
+void UpdatePelamar(ListPelamar &L, adrPelamar p, string nama){
+    adrPelamar q;
+    q = L.first;
+    while (q != nullptr && q != p) {
+        q = q->next;
+    }
+    if (q == p) {
+        q->info.nama = nama;
+    }
+}
+
+void UpdatePekerjaan(ListPekerjaan &L, adrPekerjaan p, string nama){
+    adrPekerjaan q;
+    q = L.first;
+    while (q != nullptr && q != p) {
+        q = q->next;
+    }
+    if (q == p) {
+        q->info.nama = nama;
+    }
 }

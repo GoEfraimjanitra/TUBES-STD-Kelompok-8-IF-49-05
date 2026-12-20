@@ -224,7 +224,7 @@ int main(){
             cin >> subOpsi;
             cout << endl;
 
-            while (subOpsi < 1 || subOpsi > 6) {
+            while (subOpsi < 1 || subOpsi > 5) {
                 cout << "Pilihan tidak tersedia, coba ulang\n";
                 cout << "Pilihan : ";
                 cin >> subOpsi;
@@ -312,8 +312,18 @@ int main(){
                 if (p != nullptr) {
                     cout << "Nama pelamar baru : ";
                     cin >> namaPelamar;
-                    UpdatePelamar(Lp, p, namaPelamar);
-                    cout << "Nama pelamar berhasil diubah!\n";
+                    if (findBSTPelamar(rootP, namaPelamar) != nullptr) {
+                        cout << "Update gagal, nama pelamar sudah ada.\n";
+                    } else {
+                        // cabut dari BST dulu (pakai nama lama), baru ganti nama
+                        rootU = deleteBSTUmurPelamar(rootU, p);
+                        rootP = deleteBSTPelamar(rootP, p->info.nama);
+                        UpdatePelamar(Lp, p, namaPelamar);
+                        // masukkan lagi ke BST dengan nama baru
+                        insertBSTPelamar(rootP, p);
+                        insertBSTUmurPelamar(rootU, p);
+                        cout << "Nama pelamar berhasil diubah!\n";
+                    }
                 } else {
                     cout << "Update gagal, pelamar yang ingin diubah tidak ada di list.\n";
                 }
@@ -325,8 +335,16 @@ int main(){
                 if (q != nullptr) {
                     cout << "Nama pekerjaan baru : ";
                     cin >> namaPekerjaan;
-                    UpdatePekerjaan(Lpk, q, namaPekerjaan);
-                    cout << "Nama pekerjaan berhasil diubah!\n";
+                    if (findBSTPekerjaan(rootK, namaPekerjaan) != nullptr) {
+                        cout << "Update gagal, nama pekerjaan sudah ada.\n";
+                    } else {
+                        // cabut dari BST dulu (pakai nama lama), baru ganti nama
+                        rootK = deleteBSTPekerjaan(rootK, q->info.nama);
+                        UpdatePekerjaan(Lpk, q, namaPekerjaan);
+                        // masukkan lagi ke BST dengan nama baru
+                        insertBSTPekerjaan(rootK, q);
+                        cout << "Nama pekerjaan berhasil diubah!\n";
+                    }
                 } else {
                     cout << "Update gagal, pekerjaan yang ingin diubah tidak ada di list.\n";
                 }
@@ -388,7 +406,30 @@ int main(){
 
 
         } else if (opsi == 5) {
+            cout << " ------------------------------------------------\n";
+            cout << "|  1. Jumlah data (pelamar, lowongan, lamaran)   |\n";
+            cout << "|  2. Statistik gaji lowongan                    |\n";
+            cout << "|  3. Lowongan terpopuler                        |\n";
+            cout << " ------------------------------------------------\n";
+            cout << "Pilihan : ";
+            cin >> subOpsi;
+            cout << endl;
 
+            while (subOpsi < 1 || subOpsi > 3) {
+                cout << "Pilihan tidak tersedia, coba ulang\n";
+                cout << "Pilihan : ";
+                cin >> subOpsi;
+                cout << endl;
+            }
+
+            if (subOpsi == 1) {
+                statJumlahData(Lp, Lpk, Lr);
+            } else if (subOpsi == 2) {
+                statGaji(Lpk);
+            } else if (subOpsi == 3) {
+                statLowonganTerpopuler(Lpk, Lr);
+            }
+            cout << endl;
         }
     }
 

@@ -60,13 +60,19 @@ void addPelamar(ListPelamar &L, adrPelamar p);
 void addPekerjaan(ListPekerjaan &L, adrPekerjaan p);
 adrPelamar cariPelamar(ListPelamar L, string nama);
 adrPekerjaan cariPekerjaan(ListPekerjaan L, string nama);
+adrRelasi cariRelasi(ListRelasi L, adrPelamar p, adrPekerjaan q);
 void addRelasi(ListRelasi &Lr, ListPelamar Lp, ListPekerjaan Lpk, string namaPelamar, string namaPekerjaan);
 void deletePelamar(ListPelamar &L, string nama);
+void deletePekerjaan(ListPekerjaan &L, string nama);
+void deleteRelasi(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi &Lr, string namaPelamar, string namaPekerjaan);
 void printListPelamar(ListPelamar L);
 void printListPekerjaan(ListPekerjaan L);
 void printListRelasi(ListRelasi L);
 void showLamaranPelamar(ListRelasi Lr, adrPelamar p);
 void showLamaranPekerjaan(ListRelasi Lr, adrPekerjaan q);
 bool adaLamaranPelamar(ListRelasi Lr, adrPelamar p);
+bool adaLamaranPekerjaan(ListRelasi Lr, adrPekerjaan p);
+void UpdatePelamar(ListPelamar &L, adrPelamar p, string nama);
+void UpdatePekerjaan(ListPekerjaan &L, adrPekerjaan p, string nama);
 
 #endif // MLL_H_INCLUDED

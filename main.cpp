@@ -15,6 +15,7 @@ int main(){
     int n, i;
     adrPelamar p;
     adrPekerjaan q;
+    adrRelasi r;
     string namaPelamar, namaPekerjaan, pendidikan, keahlian, perusahaan;
 
     createListPelamar(Lp);
@@ -24,14 +25,14 @@ int main(){
     while (opsi != 6) {
         cout << " ------------------------------------------------\n";
         cout << "|     Job Portal & Applicant Management System   |\n";
-        cout << "|             Perusahaan Gagak Berdansa          |\n";
+        cout << "|            Perusahaan Gagak Berdansa           |\n";
         cout << " ------------------------------------------------\n";
         cout << "|                                                |\n";
         cout << "|  1. Menu View                                  |\n";
-        cout << "|  2. Menu tambah data                           |\n";
-        cout << "|  3. Menu Searching                             |\n";
+        cout << "|  2. Menu tambah data & relasi                  |\n";
+        cout << "|  3. Menu Searching + Update                    |\n";
         cout << "|  4. Menu Delete                                |\n";
-        cout << "|  5. Tambah relasi                              |\n";
+        cout << "|  5. Menu Statistik                             |\n";
         cout << "|  6. Exit                                       |\n";
         cout << " ------------------------------------------------\n";
         cout << "Pilihan : ";
@@ -70,9 +71,19 @@ int main(){
                 if (rootP == nullptr) {
                     cout << "List kosong.\n";
                 } else {
-                    cout << "---------------------------------------------------\n";
+                    cout.setf(ios::left);
+                     cout << "-------------------------------------------------------\n";
+                    cout.width(15);
+                    cout << "Nama" << " | ";
+                    cout.width(12);
+                    cout << "Pendidikan" << " | ";
+                    cout.width(12);
+                    cout << "Keahlian" << " | ";
+                    cout.width(6);
+                    cout << "Umur" << " | \n";
+                    cout << "-------------------------------------------------------\n";
                     inorderBSTPelamar(rootP);
-                    cout << "---------------------------------------------------\n";
+                     cout << "-------------------------------------------------------\n";
                 }
                 cout << endl;
             } else if (subOpsi == 3) {
@@ -101,12 +112,13 @@ int main(){
             cout << " ------------------------------------------------\n";
             cout << "|  1. Tambah pelamar                             |\n";
             cout << "|  2. Tambah lowongan pekerjaan                  |\n";
+            cout << "|  3. Tambah relasi                              |\n";
             cout << " ------------------------------------------------\n";
             cout << "Pilihan : ";
             cin >> subOpsi;
             cout << endl;
 
-            while (subOpsi != 1 && subOpsi != 2) {
+            while (subOpsi < 1 || subOpsi > 3) {
                 cout << "Pilihan tidak tersedia, coba ulang\n";
                 cout << "Pilihan : ";
                 cin >> subOpsi;
@@ -116,6 +128,7 @@ int main(){
             if (subOpsi == 1) {
                 cout << "Jumlah pelamar yang ingin ditambah : ";
                 cin >> n;
+
                 while (n < 1) {
                     cout << "Jumlah minimal 1, masukkan ulang : ";
                     cin >> n;
@@ -175,18 +188,43 @@ int main(){
                     }
                     cout << endl;
                 }
-            }
+            } else if (subOpsi == 3) {
+                cout << "Jumlah relasi yang ingin ditambah : ";
+                cin >> n;
+                while (n < 1) {
+                    cout << "Jumlah minimal 1, masukkan ulang : ";
+                    cin >> n;
+                }
+                cout << endl;
 
+                for (i = 1; i <= n; i++) {
+                    cout << "Input ke-" << i << "\n";
+                    cout << "Nama pelamar : ";
+                    cin >> namaPelamar;
+                    cout << "Nama pekerjaan : ";
+                    cin >> namaPekerjaan;
+                    if (findBSTPelamar(rootP, namaPelamar) == nullptr || findBSTPekerjaan(rootK, namaPekerjaan) == nullptr) {
+                        cout << "Pelamar atau pekerjaan tidak ditemukan\n";
+                    } else {
+                        addRelasi(Lr, Lp, Lpk, namaPelamar, namaPekerjaan);
+                    }
+                    cout << endl;
+                }
+            }
         } else if (opsi == 3) {
             cout << " ------------------------------------------------\n";
             cout << "|  1. Cari pelamar                               |\n";
             cout << "|  2. Cari pekerjaan                             |\n";
+            cout << "|  3. Cari relasi                                |\n";
+            cout << " ------------------------------------------------\n";
+            cout << "|  4. Update pelamar                             |\n";
+            cout << "|  5. Update pekerjaan                           |\n";
             cout << " ------------------------------------------------\n";
             cout << "Pilihan : ";
             cin >> subOpsi;
             cout << endl;
 
-            while (subOpsi != 1 && subOpsi != 2) {
+            while (subOpsi < 1 || subOpsi > 6) {
                 cout << "Pilihan tidak tersedia, coba ulang\n";
                 cout << "Pilihan : ";
                 cin >> subOpsi;
@@ -198,9 +236,21 @@ int main(){
                 cin >> namaPelamar;
                 p = findBSTPelamar(rootP, namaPelamar);
                 if (p != nullptr) {
+                    cout.setf(ios::left);
                     cout << "Pelamar ketemu!\n";
-                    cout << "Pelamar : " << p->info.nama << " | " << p->info.pendidikan
-                         << " | " << p->info.keahlian << endl;
+                    cout << "-------------------------------------------------------\n";
+                    cout.width(15);
+                    cout << p->info.nama;
+                    cout << " | ";
+                    cout.width(12);
+                    cout << p->info.pendidikan;
+                    cout << " | ";
+                    cout.width(12);
+                    cout << p->info.keahlian;
+                    cout << " | ";
+                    cout.width(6);
+                    cout << p->info.umur << " | \n";
+                    cout << "-------------------------------------------------------\n";
                     showLamaranPelamar(Lr, p);
                 } else {
                     cout << "Pelamar tidak ditemukan\n";
@@ -211,54 +261,133 @@ int main(){
                 cin >> namaPekerjaan;
                 q = findBSTPekerjaan(rootK, namaPekerjaan);
                 if (q != nullptr) {
+                    cout.setf(ios::left);
                     cout << "Pekerjaan ketemu!\n";
-                    cout << "Pekerjaan : " << q->info.nama << " | " << q->info.perusahaan
-                         << " | " << q->info.gaji << endl;
+                    cout << "----------------------------------------------\n";
+                    cout.width(15);
+                    cout << q->info.nama << " | ";
+                    cout.width(12);
+                    cout << q->info.perusahaan << " | ";
+                    cout.width(12);
+                    cout  << q->info.gaji << " | \n";
+                    cout << "----------------------------------------------\n";
                     showLamaranPekerjaan(Lr, q);
                 } else {
                     cout << "Pekerjaan tidak ditemukan\n";
                 }
                 cout << endl;
+            } else if (subOpsi == 3) {
+                cout << "Nama pelamar yang dicari : ";
+                cin >> namaPelamar;
+                p = cariPelamar(Lp, namaPelamar);
+                cout << "Nama pekerjaan yang dicari : ";
+                cin >> namaPekerjaan;
+                q = cariPekerjaan(Lpk, namaPekerjaan);
+                if (p == nullptr || q == nullptr) {
+                    cout << "Nama pelamar atau pekerjaan tidak ditemukan.\n";
+                } else {
+                    r = cariRelasi(Lr, p, q);
+                    if (r != nullptr) {
+                        cout.setf(ios::left);
+                        cout << "Relasi ditemukan!\n";
+                        cout << "-----------------------------------------------------------\n";
+                        cout.width(15);
+                        cout << r->pelamar->info.nama << " | ";
+                        cout.width(12);
+                        cout << r->pekerjaan->info.nama << " | ";
+                        cout.width(12);
+                        cout << r->pekerjaan->info.gaji <<" | ";
+                        cout.width(10);
+                        cout << r->status << " | \n";
+                        cout << "-----------------------------------------------------------\n";
+                    } else {
+                        cout << "Relasi tidak ditemukan.\n";
+                    }
+                }
+                cout << endl;
+            } else if (subOpsi == 4) {
+                cout << "Nama pelamar yang ingin diubah : ";
+                cin >> namaPelamar;
+                p = cariPelamar(Lp, namaPelamar);
+                if (p != nullptr) {
+                    cout << "Nama pelamar baru : ";
+                    cin >> namaPelamar;
+                    UpdatePelamar(Lp, p, namaPelamar);
+                    cout << "Nama pelamar berhasil diubah!\n";
+                } else {
+                    cout << "Update gagal, pelamar yang ingin diubah tidak ada di list.\n";
+                }
+                cout << endl;
+            } else if (subOpsi == 5) {
+                cout << "Nama pekerjaan yang ingin diubah : ";
+                cin >> namaPekerjaan;
+                q = cariPekerjaan(Lpk, namaPekerjaan);
+                if (q != nullptr) {
+                    cout << "Nama pekerjaan baru : ";
+                    cin >> namaPekerjaan;
+                    UpdatePekerjaan(Lpk, q, namaPekerjaan);
+                    cout << "Nama pekerjaan berhasil diubah!\n";
+                } else {
+                    cout << "Update gagal, pekerjaan yang ingin diubah tidak ada di list.\n";
+                }
+                cout << endl;
             }
 
         } else if (opsi == 4) {
-            cout << "Nama pelamar yang ingin dihapus : ";
-            cin >> namaPelamar;
-            p = findBSTPelamar(rootP, namaPelamar);
-            if (p == nullptr) {
-                cout << "Pelamar tidak ditemukan\n";
-            } else if (adaLamaranPelamar(Lr, p)) {
-                cout << "Pelamar masih punya lamaran, tidak bisa dihapus\n";
-            } else {
-                rootU = deleteBSTUmurPelamar(rootU, p);
-                rootP = deleteBSTPelamar(rootP, namaPelamar);
-                deletePelamar(Lp, namaPelamar);
-                cout << "Pelamar dihapus\n";
-            }
+            cout << " ------------------------------------------------\n";
+            cout << "|  1. Delete pelamar                             |\n";
+            cout << "|  2. Delete pekerjaan                           |\n";
+            cout << "|  3. Delete relasi                              |\n";
+            cout << " ------------------------------------------------\n";
+            cout << "Pilihan : ";
+            cin >> subOpsi;
             cout << endl;
 
-        } else if (opsi == 5) {
-            cout << "Jumlah relasi yang ingin ditambah : ";
-            cin >> n;
-            while (n < 1) {
-                cout << "Jumlah minimal 1, masukkan ulang : ";
-                cin >> n;
+            while (subOpsi < 1 || subOpsi > 3) {
+                cout << "Pilihan tidak tersedia, coba ulang\n";
+                cout << "Pilihan : ";
+                cin >> subOpsi;
+                cout << endl;
             }
-            cout << endl;
-
-            for (i = 1; i <= n; i++) {
-                cout << "--- Relasi ke-" << i << " dari " << n << " ---\n";
+            if (subOpsi == 1) {
+                cout << "Nama pelamar yang ingin dihapus : ";
+                cin >> namaPelamar;
+                p = findBSTPelamar(rootP, namaPelamar);
+                if (p == nullptr) {
+                    cout << "Pelamar tidak ditemukan\n";
+                } else if (adaLamaranPelamar(Lr, p)) {
+                    cout << "Pelamar masih punya lamaran, tidak bisa dihapus\n";
+                } else {
+                    rootU = deleteBSTUmurPelamar(rootU, p);
+                    rootP = deleteBSTPelamar(rootP, namaPelamar);
+                    deletePelamar(Lp, namaPelamar);
+                    cout << "Pelamar dihapus\n";
+                }
+                cout << endl;
+            } else if (subOpsi == 2) {
+                cout << "Nama pekerjaan yang ingin dihapus : ";
+                cin >> namaPekerjaan;
+                q = findBSTPekerjaan(rootK, namaPekerjaan);
+                if (q == nullptr) {
+                    cout << "Pekerjaan tidak ditemukan\n";
+                } else if (adaLamaranPekerjaan(Lr, q)) {
+                    cout << "Pekerjaan masih terhubung ke lamaran, tidak bisa dihapus\n";
+                } else {
+                    rootK = deleteBSTPekerjaan(rootK, namaPekerjaan);
+                    deletePekerjaan(Lpk, namaPekerjaan);
+                    cout << "Pekerjaan dihapus\n";
+                }
+                cout << endl;
+            } else if (subOpsi == 3) {
                 cout << "Nama pelamar : ";
                 cin >> namaPelamar;
                 cout << "Nama pekerjaan : ";
                 cin >> namaPekerjaan;
-                if (findBSTPelamar(rootP, namaPelamar) == nullptr || findBSTPekerjaan(rootK, namaPekerjaan) == nullptr) {
-                    cout << "Pelamar atau pekerjaan tidak ditemukan\n";
-                } else {
-                    addRelasi(Lr, Lp, Lpk, namaPelamar, namaPekerjaan);
-                }
-                cout << endl;
+                deleteRelasi(Lp, Lpk, Lr, namaPelamar, namaPekerjaan);
             }
+
+
+        } else if (opsi == 5) {
 
         }
     }

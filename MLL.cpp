@@ -458,7 +458,6 @@ void statLowonganTerpopuler(ListPekerjaan Lpk, ListRelasi Lr){
     if (q == nullptr) {
         cout << "Belum ada data lowongan.\n";
     } else {
-        // cari jumlah pelamar paling banyak
         while (q != nullptr) {
             jumlah = hitungPelamarPekerjaan(Lr, q);
             if (jumlah > maks) {

@@ -376,3 +376,109 @@ void UpdatePekerjaan(ListPekerjaan &L, adrPekerjaan p, string nama){
         q->info.nama = nama;
     }
 }
+
+int hitungPelamarPekerjaan(ListRelasi Lr, adrPekerjaan q){
+    int jumlah = 0;
+    adrRelasi r = Lr.first;
+    while (r != nullptr) {
+        if (r->pekerjaan == q) {
+            jumlah++;
+        }
+        r = r->next;
+    }
+    return jumlah;
+}
+
+void statJumlahData(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi Lr){
+    int jmlPelamar = 0, jmlPekerjaan = 0, jmlRelasi = 0;
+    adrPelamar p = Lp.first;
+    adrPekerjaan q = Lpk.first;
+    adrRelasi r = Lr.first;
+
+    while (p != nullptr) {
+        jmlPelamar++;
+        p = p->next;
+    }
+    while (q != nullptr) {
+        jmlPekerjaan++;
+        q = q->next;
+    }
+    while (r != nullptr) {
+        jmlRelasi++;
+        r = r->next;
+    }
+
+    cout << "-----------------------------------\n";
+    cout << "Jumlah pelamar   : " << jmlPelamar << endl;
+    cout << "Jumlah lowongan  : " << jmlPekerjaan << endl;
+    cout << "Jumlah lamaran   : " << jmlRelasi << endl;
+    cout << "-----------------------------------\n";
+}
+
+void statGaji(ListPekerjaan L){
+    adrPekerjaan p = L.first;
+    adrPekerjaan tertinggi, terendah;
+    long long total = 0;
+    int jumlah = 0;
+    long long rata;
+
+    if (p == nullptr) {
+        cout << "Belum ada data lowongan.\n";
+    } else {
+        tertinggi = p;
+        terendah = p;
+        while (p != nullptr) {
+            total = total + p->info.gaji;
+            jumlah++;
+            if (p->info.gaji > tertinggi->info.gaji) {
+                tertinggi = p;
+            }
+            if (p->info.gaji < terendah->info.gaji) {
+                terendah = p;
+            }
+            p = p->next;
+        }
+        rata = total / jumlah;
+
+        cout << "-------------------------------------------------\n";
+        cout << "Jumlah lowongan : " << jumlah << endl;
+        cout << "Rata-rata gaji  : " << rata << endl;
+        cout << "Gaji tertinggi  : " << tertinggi->info.gaji << " (" << tertinggi->info.nama
+             << " - " << tertinggi->info.perusahaan << ")" << endl;
+        cout << "Gaji terendah   : " << terendah->info.gaji << " (" << terendah->info.nama
+             << " - " << terendah->info.perusahaan << ")" << endl;
+        cout << "-------------------------------------------------\n";
+    }
+}
+
+void statLowonganTerpopuler(ListPekerjaan Lpk, ListRelasi Lr){
+    adrPekerjaan q = Lpk.first;
+    int jumlah, maks = 0;
+
+    if (q == nullptr) {
+        cout << "Belum ada data lowongan.\n";
+    } else {
+        // cari jumlah pelamar paling banyak
+        while (q != nullptr) {
+            jumlah = hitungPelamarPekerjaan(Lr, q);
+            if (jumlah > maks) {
+                maks = jumlah;
+            }
+            q = q->next;
+        }
+
+        if (maks == 0) {
+            cout << "Belum ada lamaran sama sekali.\n";
+        } else {
+            cout << "Lowongan terpopuler (" << maks << " pelamar) :\n";
+            q = Lpk.first;
+            while (q != nullptr) {
+                jumlah = hitungPelamarPekerjaan(Lr, q);
+                if (jumlah == maks) {
+                    cout << "  - " << q->info.nama << " | " << q->info.perusahaan << endl;
+                }
+                q = q->next;
+            }
+        }
+    }
+}

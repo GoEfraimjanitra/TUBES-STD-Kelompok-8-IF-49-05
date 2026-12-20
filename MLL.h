@@ -74,5 +74,9 @@ bool adaLamaranPelamar(ListRelasi Lr, adrPelamar p);
 bool adaLamaranPekerjaan(ListRelasi Lr, adrPekerjaan p);
 void UpdatePelamar(ListPelamar &L, adrPelamar p, string nama);
 void UpdatePekerjaan(ListPekerjaan &L, adrPekerjaan p, string nama);
+int hitungPelamarPekerjaan(ListRelasi Lr, adrPekerjaan q);
+void statJumlahData(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi Lr);
+void statGaji(ListPekerjaan L);
+void statLowonganTerpopuler(ListPekerjaan Lpk, ListRelasi Lr);
 
 #endif // MLL_H_INCLUDED

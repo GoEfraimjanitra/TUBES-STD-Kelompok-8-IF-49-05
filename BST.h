@@ -34,4 +34,5 @@ void inorderBSTPekerjaan(adrNodePekerjaan root);
 bool lebihKecilPelamar(adrPelamar a, adrPelamar b);
 void insertBSTUmurPelamar(adrNodePelamar &root, adrPelamar p);
 adrNodePelamar deleteBSTUmurPelamar(adrNodePelamar root, adrPelamar p);
+
 #endif // BST_H_INCLUDED

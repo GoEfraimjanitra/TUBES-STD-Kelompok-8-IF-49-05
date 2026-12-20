@@ -91,7 +91,7 @@ void inorderBSTPelamar(adrNodePelamar root){
         cout.width(12);
         cout << root->data->info.keahlian << " | ";
         cout.width(2);
-        cout << root->data->info.umur << " | "<< endl;
+        cout << root->data->info.umur << "     | "<< endl;
         inorderBSTPelamar(root->right);
     }
 }

@@ -188,10 +188,9 @@ void deleteRelasi(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi &Lr, string nama
             }
             s->next = r->next;
         }
+        delete r;
         cout << "Relasi berhasil dihapus\n\n";
     }
-
-    delete p;
 }
 
 void printListPelamar(ListPelamar L){
@@ -243,7 +242,7 @@ void printListPekerjaan(ListPekerjaan L){
         cout.width(15);
         cout << "Nama" << " | ";
         cout.width(12);
-        cout << "Pendidikan" << " | ";
+        cout << "Perusahaan" << " | ";
         cout.width(12);
         cout << "Gaji" << " | \n";
         cout << "----------------------------------------------\n";

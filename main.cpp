@@ -315,11 +315,9 @@ int main(){
                     if (findBSTPelamar(rootP, namaPelamar) != nullptr) {
                         cout << "Update gagal, nama pelamar sudah ada.\n";
                     } else {
-                        // cabut dari BST dulu (pakai nama lama), baru ganti nama
                         rootU = deleteBSTUmurPelamar(rootU, p);
                         rootP = deleteBSTPelamar(rootP, p->info.nama);
                         UpdatePelamar(Lp, p, namaPelamar);
-                        // masukkan lagi ke BST dengan nama baru
                         insertBSTPelamar(rootP, p);
                         insertBSTUmurPelamar(rootU, p);
                         cout << "Nama pelamar berhasil diubah!\n";
@@ -338,10 +336,8 @@ int main(){
                     if (findBSTPekerjaan(rootK, namaPekerjaan) != nullptr) {
                         cout << "Update gagal, nama pekerjaan sudah ada.\n";
                     } else {
-                        // cabut dari BST dulu (pakai nama lama), baru ganti nama
                         rootK = deleteBSTPekerjaan(rootK, q->info.nama);
                         UpdatePekerjaan(Lpk, q, namaPekerjaan);
-                        // masukkan lagi ke BST dengan nama baru
                         insertBSTPekerjaan(rootK, q);
                         cout << "Nama pekerjaan berhasil diubah!\n";
                     }

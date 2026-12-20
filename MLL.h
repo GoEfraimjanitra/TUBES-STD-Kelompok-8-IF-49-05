@@ -42,7 +42,7 @@ struct ListPekerjaan {
 struct elmRelasi {
     adrPelamar pelamar;
     adrPekerjaan pekerjaan;
-    string status;              // Diproses / Interview / Diterima / Ditolak
+    string status;              
     adrRelasi next;
 };
 

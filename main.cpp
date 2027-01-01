@@ -1,3 +1,12 @@
+//=================================================================
+// DESKRIPSI
+// Program ini merupakan aplikasi Job Portal and Applicant
+// Management System. Program digunakan untuk mengelola data
+// pelamar, lowongan pekerjaan, dan lamaran, meliputi proses
+// penambahan, penampilan, pencarian, pengubahan, penghapusan,
+// serta statistik. Program menggunakan Multi Linked List 02
+// dan Binary Search Tree (BST).
+//=================================================================
 #include <iostream>
 #include "MLL.h"
 #include "BST.h"
@@ -5,6 +14,8 @@
 using namespace std;
 
 int main(){
+// IS : Program dijalankan, list dan BST belum terbentuk.
+// FS : List dan BST terbentuk berisi data dummy, pengguna dapat memilih menu View, Tambah, Searching + Update, Delete, dan Statistik sampai memilih Exit.
     ListPelamar Lp;
     ListPekerjaan Lpk;
     ListRelasi Lr;

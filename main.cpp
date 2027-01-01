@@ -11,7 +11,8 @@ int main(){
     adrNodePelamar rootP = nullptr;
     adrNodePekerjaan rootK = nullptr;
     adrNodePelamar rootU = nullptr;
-    int opsi = 0, subOpsi, gaji, umur;
+    int opsi = 0;
+    int subOpsi, gaji, umur;
     int n, i;
     adrPelamar p;
     adrPekerjaan q;
@@ -21,6 +22,67 @@ int main(){
     createListPelamar(Lp);
     createListPekerjaan(Lpk);
     createListRelasi(Lr);
+
+    p = createElemenPelamar("Dimas", "S2", "Data", 27);
+    addPelamar(Lp, p);
+    insertBSTPelamar(rootP, p);
+    insertBSTUmurPelamar(rootU, p);
+    p = createElemenPelamar("Budi", "S1", "Design", 24);
+    addPelamar(Lp, p);
+    insertBSTPelamar(rootP, p);
+    insertBSTUmurPelamar(rootU, p);
+    p = createElemenPelamar("Eka", "S1", "Testing", 23);
+    addPelamar(Lp, p);
+    insertBSTPelamar(rootP, p);
+    insertBSTUmurPelamar(rootU, p);
+    p = createElemenPelamar("Andi", "S1", "C++", 22);
+    addPelamar(Lp, p);
+    insertBSTPelamar(rootP, p);
+    insertBSTUmurPelamar(rootU, p);
+    p = createElemenPelamar("Citra", "SMA", "Web", 22);
+    addPelamar(Lp, p);
+    insertBSTPelamar(rootP, p);
+    insertBSTUmurPelamar(rootU, p);
+    p = createElemenPelamar("Fajar", "S1", "Java", 25);
+    addPelamar(Lp, p);
+    insertBSTPelamar(rootP, p);
+    insertBSTUmurPelamar(rootU, p);
+
+    q = createElemenPekerjaan("Programmer", "Tokopedia", 9000);
+    addPekerjaan(Lpk, q);
+    insertBSTPekerjaan(rootK, q);
+    q = createElemenPekerjaan("Designer", "Gojek", 7000);
+    addPekerjaan(Lpk, q);
+    insertBSTPekerjaan(rootK, q);
+    q = createElemenPekerjaan("Tester", "Traveloka", 6500);
+    addPekerjaan(Lpk, q);
+    insertBSTPekerjaan(rootK, q);
+    q = createElemenPekerjaan("DataAnalyst", "Telkom", 8500);
+    addPekerjaan(Lpk, q);
+    insertBSTPekerjaan(rootK, q);
+
+    adrRelasi akhir = nullptr;
+    r = createElmRelasi(cariPelamar(Lp, "Andi"), cariPekerjaan(Lpk, "Programmer"), "Diterima");
+    Lr.first = r;
+    akhir = r;
+    r = createElmRelasi(cariPelamar(Lp, "Citra"), cariPekerjaan(Lpk, "Programmer"), "Interview");
+    akhir->next = r;
+    akhir = r;
+    r = createElmRelasi(cariPelamar(Lp, "Dimas"), cariPekerjaan(Lpk, "Programmer"), "Diproses");
+    akhir->next = r;
+    akhir = r;
+    r = createElmRelasi(cariPelamar(Lp, "Dimas"), cariPekerjaan(Lpk, "DataAnalyst"), "Interview");
+    akhir->next = r;
+    akhir = r;
+    r = createElmRelasi(cariPelamar(Lp, "Budi"), cariPekerjaan(Lpk, "Designer"), "Diterima");
+    akhir->next = r;
+    akhir = r;
+    r = createElmRelasi(cariPelamar(Lp, "Eka"), cariPekerjaan(Lpk, "DataAnalyst"), "Ditolak");
+    akhir->next = r;
+    akhir = r;
+    r = createElmRelasi(cariPelamar(Lp, "Citra"), cariPekerjaan(Lpk, "Designer"), "Diproses");
+    akhir->next = r;
+    akhir = r;
 
     while (opsi != 6) {
         cout << " ------------------------------------------------\n";

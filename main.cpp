@@ -48,16 +48,16 @@ int main(){
     insertBSTPelamar(rootP, p);
     insertBSTUmurPelamar(rootU, p);
 
-    q = createElemenPekerjaan("Programmer", "Tokopedia", 9000);
+    q = createElemenPekerjaan("Programmer", "Tokopedia", 9000000);
     addPekerjaan(Lpk, q);
     insertBSTPekerjaan(rootK, q);
-    q = createElemenPekerjaan("Designer", "Gojek", 7000);
+    q = createElemenPekerjaan("Designer", "Gojek", 7000000);
     addPekerjaan(Lpk, q);
     insertBSTPekerjaan(rootK, q);
-    q = createElemenPekerjaan("Tester", "Traveloka", 6500);
+    q = createElemenPekerjaan("Tester", "Traveloka", 6500000);
     addPekerjaan(Lpk, q);
     insertBSTPekerjaan(rootK, q);
-    q = createElemenPekerjaan("DataAnalyst", "Telkom", 8500);
+    q = createElemenPekerjaan("DataAnalyst", "Telkom", 8500000);
     addPekerjaan(Lpk, q);
     insertBSTPekerjaan(rootK, q);
 
@@ -154,6 +154,14 @@ int main(){
                 if (rootK == nullptr) {
                     cout << "List kosong.\n";
                 } else {
+                    cout.setf(ios::left);
+                    cout << "----------------------------------------------\n";
+                    cout.width(15);
+                    cout << "Nama" << " | ";
+                    cout.width(12);
+                    cout << "Perusahaan" << " | ";
+                    cout.width(12);
+                    cout << "Gaji" << " | \n";
                     cout << "----------------------------------------------\n";
                     inorderBSTPekerjaan(rootK);
                     cout << "----------------------------------------------\n";
@@ -165,7 +173,19 @@ int main(){
                 if (rootU == nullptr) {
                     cout << "List kosong.\n";
                 } else {
+                    cout.setf(ios::left);
+                    cout << "-------------------------------------------------------\n";
+                    cout.width(15);
+                    cout << "Nama" << " | ";
+                    cout.width(12);
+                    cout << "Pekerjaan" << " | ";
+                    cout.width(12);
+                    cout << "Gaji" << " | ";
+                    cout.width(2);
+                    cout << "Status" << " | \n";
+                    cout << "-------------------------------------------------------\n";
                     inorderBSTPelamar(rootU);
+                    cout << "-------------------------------------------------------\n";
                 }
                 cout << endl;
             }

@@ -1,18 +1,26 @@
 #include "MLL.h"
 
 void createListPelamar(ListPelamar &L){
+// IS : List pelamar L sembarang.
+// FS : List pelamar L terbentuk dalam keadaan kosong (first = nullptr).
     L.first = nullptr;
 }
 
 void createListPekerjaan(ListPekerjaan &L){
+// IS : List pekerjaan L sembarang.
+// FS : List pekerjaan L terbentuk dalam keadaan kosong (first = nullptr).
     L.first = nullptr;
 }
 
 void createListRelasi(ListRelasi &L){
+// IS : List relasi L sembarang.
+// FS : List relasi L terbentuk dalam keadaan kosong (first = nullptr).
     L.first = nullptr;
 }
 
 adrPelamar createElemenPelamar(string nama, string pendidikan, string keahlian, int umur){
+// IS : Data nama, pendidikan, keahlian, dan umur pelamar telah tersedia.
+// FS : Mengembalikan alamat elemen pelamar baru yang berisi data tersebut dengan next = nullptr.
     adrPelamar p = new elmPelamar;
     p->info.nama = nama;
     p->info.pendidikan = pendidikan;
@@ -23,6 +31,8 @@ adrPelamar createElemenPelamar(string nama, string pendidikan, string keahlian, 
 }
 
 adrPekerjaan createElemenPekerjaan(string nama, string perusahaan, int gaji){
+// IS : Data nama pekerjaan, perusahaan, dan gaji telah tersedia.
+// FS : Mengembalikan alamat elemen pekerjaan baru yang berisi data tersebut dengan next = nullptr.
     adrPekerjaan p = new elmPekerjaan;
     p->info.nama = nama;
     p->info.perusahaan = perusahaan;
@@ -32,6 +42,8 @@ adrPekerjaan createElemenPekerjaan(string nama, string perusahaan, int gaji){
 }
 
 adrRelasi createElmRelasi(adrPelamar p, adrPekerjaan q, string status) {
+// IS : Alamat pelamar p, alamat pekerjaan q, dan status lamaran telah tersedia.
+// FS : Mengembalikan alamat elemen relasi baru yang menghubungkan p dan q dengan next = nullptr.
     adrRelasi r = new elmRelasi;
     r->pelamar   = p;
     r->pekerjaan = q;
@@ -41,6 +53,8 @@ adrRelasi createElmRelasi(adrPelamar p, adrPekerjaan q, string status) {
 }
 
 void addPelamar(ListPelamar &L, adrPelamar p){
+// IS : List pelamar L mungkin kosong dan elemen p telah dibuat.
+// FS : Elemen p menjadi elemen terakhir pada list pelamar L.
     if (L.first == nullptr) {
         L.first = p;
     } else {
@@ -53,6 +67,8 @@ void addPelamar(ListPelamar &L, adrPelamar p){
 }
 
 void addPekerjaan(ListPekerjaan &L, adrPekerjaan p){
+// IS : List pekerjaan L mungkin kosong dan elemen p telah dibuat.
+// FS : Elemen p menjadi elemen terakhir pada list pekerjaan L.
     if (L.first == nullptr) {
         L.first = p;
     } else {
@@ -65,6 +81,8 @@ void addPekerjaan(ListPekerjaan &L, adrPekerjaan p){
 }
 
 adrPelamar cariPelamar(ListPelamar L, string nama){
+// IS : List pelamar L mungkin kosong dan nama yang dicari telah diketahui.
+// FS : Mengembalikan alamat pelamar yang namanya sesuai, atau nullptr jika tidak ditemukan.
     bool ketemu = false;
     adrPelamar p;
     p = L.first;
@@ -81,6 +99,8 @@ adrPelamar cariPelamar(ListPelamar L, string nama){
     return nullptr;
 }
 adrPekerjaan cariPekerjaan(ListPekerjaan L, string nama){
+// IS : List pekerjaan L mungkin kosong dan nama yang dicari telah diketahui.
+// FS : Mengembalikan alamat pekerjaan yang namanya sesuai, atau nullptr jika tidak ditemukan.
     adrPekerjaan p;
     p = L.first;
     while (p != nullptr) {
@@ -94,6 +114,8 @@ adrPekerjaan cariPekerjaan(ListPekerjaan L, string nama){
 }
 
 adrRelasi cariRelasi(ListRelasi L, adrPelamar p, adrPekerjaan q){
+// IS : List relasi L mungkin kosong, alamat pelamar p dan pekerjaan q telah diketahui.
+// FS : Mengembalikan alamat relasi antara p dan q, atau nullptr jika tidak ditemukan.
     adrRelasi r = L.first;
     while (r != nullptr && !(r->pelamar == p && r->pekerjaan == q)){
         r = r->next;
@@ -102,6 +124,8 @@ adrRelasi cariRelasi(ListRelasi L, adrPelamar p, adrPekerjaan q){
 }
 
 void addRelasi(ListRelasi &Lr, ListPelamar Lp, ListPekerjaan Lpk, string namaPelamar, string namaPekerjaan){
+// IS : List relasi, list pelamar, dan list pekerjaan telah terbentuk.
+// FS : Jika pelamar dan pekerjaan ada serta belum terhubung, status diinput dan relasi baru ditambahkan di akhir list relasi. Jika tidak, ditampilkan pesan dan list tetap.
     adrPelamar   p = cariPelamar(Lp, namaPelamar);
     adrPekerjaan q = cariPekerjaan(Lpk, namaPekerjaan);
     string status;
@@ -130,6 +154,8 @@ void addRelasi(ListRelasi &Lr, ListPelamar Lp, ListPekerjaan Lpk, string namaPel
 }
 
 void deletePelamar(ListPelamar &L, string nama){
+// IS : List pelamar L mungkin kosong dan nama pelamar yang akan dihapus telah diketahui.
+// FS : Jika ditemukan, pelamar dilepas dari list dan memorinya dihapus. Jika tidak, ditampilkan pesan dan list tetap.
     adrPelamar p, q;
     p = cariPelamar(L, nama);
     if (p == nullptr) {
@@ -150,6 +176,8 @@ void deletePelamar(ListPelamar &L, string nama){
 }
 
 void deletePekerjaan(ListPekerjaan &L, string nama){
+// IS : List pekerjaan L mungkin kosong dan nama pekerjaan yang akan dihapus telah diketahui.
+// FS : Jika ditemukan, pekerjaan dilepas dari list dan memorinya dihapus. Jika tidak, ditampilkan pesan dan list tetap.
     adrPekerjaan p, q;
     p = cariPekerjaan(L, nama);
     if (p == nullptr) {
@@ -170,6 +198,8 @@ void deletePekerjaan(ListPekerjaan &L, string nama){
 }
 
 void deleteRelasi(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi &Lr, string namaPelamar, string namaPekerjaan){
+// IS : Ketiga list telah terbentuk, nama pelamar dan nama pekerjaan telah diketahui.
+// FS : Jika relasi ditemukan, relasi dihapus dari list relasi. Jika tidak, ditampilkan pesan. Data pelamar dan pekerjaan tetap.
     adrPelamar p;
     adrPekerjaan q;
     adrRelasi r, s;
@@ -194,6 +224,8 @@ void deleteRelasi(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi &Lr, string nama
 }
 
 void printListPelamar(ListPelamar L){
+// IS : List pelamar L mungkin kosong.
+// FS : Seluruh data pelamar ditampilkan dalam bentuk tabel, atau pesan jika list kosong.
     adrPelamar p;
     p = L.first;
     cout.setf(ios::left);
@@ -232,6 +264,8 @@ void printListPelamar(ListPelamar L){
 }
 
 void printListPekerjaan(ListPekerjaan L){
+// IS : List pekerjaan L mungkin kosong.
+// FS : Seluruh data pekerjaan ditampilkan dalam bentuk tabel, atau pesan jika list kosong.
     adrPekerjaan p;
     p = L.first;
     cout.setf(ios::left);
@@ -263,6 +297,8 @@ void printListPekerjaan(ListPekerjaan L){
 }
 
 void printListRelasi(ListRelasi L) {
+// IS : List relasi L mungkin kosong.
+// FS : Seluruh data lamaran ditampilkan dalam bentuk tabel, atau pesan jika list kosong.
     adrRelasi p;
     p = L.first;
     cout.setf(ios::left);
@@ -296,6 +332,8 @@ void printListRelasi(ListRelasi L) {
 }
 
 void showLamaranPelamar(ListRelasi Lr, adrPelamar p){
+// IS : List relasi Lr mungkin kosong dan alamat pelamar p telah diketahui.
+// FS : Seluruh pekerjaan yang dilamar p ditampilkan beserta statusnya, atau pesan jika belum melamar.
     adrRelasi r = Lr.first;
     int jumlah = 0;
     cout << "Lowongan yang dilamar :\n";
@@ -314,6 +352,8 @@ void showLamaranPelamar(ListRelasi Lr, adrPelamar p){
 }
 
 void showLamaranPekerjaan(ListRelasi Lr, adrPekerjaan q){
+// IS : List relasi Lr mungkin kosong dan alamat pekerjaan q telah diketahui.
+// FS : Seluruh pelamar pada pekerjaan q ditampilkan beserta statusnya, atau pesan jika belum ada pelamar.
     adrRelasi r = Lr.first;
     int jumlah = 0;
     cout << "Pelamar :\n";
@@ -332,6 +372,8 @@ void showLamaranPekerjaan(ListRelasi Lr, adrPekerjaan q){
 }
 
 bool adaLamaranPelamar(ListRelasi Lr, adrPelamar p){
+// IS : List relasi Lr mungkin kosong dan alamat pelamar p telah diketahui.
+// FS : Mengembalikan true jika p memiliki minimal satu lamaran, false jika tidak.
     bool ada = false;
     adrRelasi r = Lr.first;
     while (r != nullptr && !ada) {
@@ -344,6 +386,8 @@ bool adaLamaranPelamar(ListRelasi Lr, adrPelamar p){
 }
 
 bool adaLamaranPekerjaan(ListRelasi Lr, adrPekerjaan p){
+// IS : List relasi Lr mungkin kosong dan alamat pekerjaan p telah diketahui.
+// FS : Mengembalikan true jika p memiliki minimal satu lamaran, false jika tidak.
     bool ada = false;
     adrRelasi r = Lr.first;
     while (r != nullptr && !ada) {
@@ -356,6 +400,8 @@ bool adaLamaranPekerjaan(ListRelasi Lr, adrPekerjaan p){
 }
 
 void UpdatePelamar(ListPelamar &L, adrPelamar p, string nama){
+// IS : Pelamar p berada di list L dan nama baru telah diketahui.
+// FS : Nama pelamar p berubah menjadi nama baru.
     adrPelamar q;
     q = L.first;
     while (q != nullptr && q != p) {
@@ -367,6 +413,8 @@ void UpdatePelamar(ListPelamar &L, adrPelamar p, string nama){
 }
 
 void UpdatePekerjaan(ListPekerjaan &L, adrPekerjaan p, string nama){
+// IS : Pekerjaan p berada di list L dan nama baru telah diketahui.
+// FS : Nama pekerjaan p berubah menjadi nama baru.
     adrPekerjaan q;
     q = L.first;
     while (q != nullptr && q != p) {
@@ -378,6 +426,8 @@ void UpdatePekerjaan(ListPekerjaan &L, adrPekerjaan p, string nama){
 }
 
 int hitungPelamarPekerjaan(ListRelasi Lr, adrPekerjaan q){
+// IS : List relasi Lr mungkin kosong dan alamat pekerjaan q telah diketahui.
+// FS : Mengembalikan jumlah pelamar pada pekerjaan q.
     int jumlah = 0;
     adrRelasi r = Lr.first;
     while (r != nullptr) {
@@ -390,6 +440,8 @@ int hitungPelamarPekerjaan(ListRelasi Lr, adrPekerjaan q){
 }
 
 void statJumlahData(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi Lr){
+// IS : List pelamar, pekerjaan, dan relasi telah terbentuk.
+// FS : Jumlah pelamar, lowongan, dan lamaran ditampilkan ke layar.
     int jmlPelamar = 0, jmlPekerjaan = 0, jmlRelasi = 0;
     adrPelamar p = Lp.first;
     adrPekerjaan q = Lpk.first;
@@ -416,6 +468,8 @@ void statJumlahData(ListPelamar Lp, ListPekerjaan Lpk, ListRelasi Lr){
 }
 
 void statGaji(ListPekerjaan L){
+// IS : List pekerjaan L mungkin kosong.
+// FS : Jumlah lowongan, rata-rata, gaji tertinggi, dan gaji terendah ditampilkan, atau pesan jika data kosong.
     adrPekerjaan p = L.first;
     adrPekerjaan tertinggi, terendah;
     long long total = 0;
@@ -452,6 +506,8 @@ void statGaji(ListPekerjaan L){
 }
 
 void statLowonganTerpopuler(ListPekerjaan Lpk, ListRelasi Lr){
+// IS : List pekerjaan dan list relasi telah terbentuk.
+// FS : Lowongan dengan pelamar terbanyak ditampilkan (termasuk yang seri), atau pesan jika belum ada data atau lamaran.
     adrPekerjaan q = Lpk.first;
     int jumlah, maks = 0;
 

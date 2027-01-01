@@ -291,6 +291,7 @@ void printListRelasi(ListRelasi L) {
             p = p->next;
         }
     }
+    cout << "-----------------------------------------------------------\n";
     cout << endl;
 }
 

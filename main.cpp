@@ -189,11 +189,11 @@ int main(){
                     cout.width(15);
                     cout << "Nama" << " | ";
                     cout.width(12);
-                    cout << "Pekerjaan" << " | ";
+                    cout << "Pendidikan" << " | ";
                     cout.width(12);
-                    cout << "Gaji" << " | ";
+                    cout << "keahlian" << " | ";
                     cout.width(2);
-                    cout << "Status" << " | \n";
+                    cout << "umur  " << " | \n";
                     cout << "-------------------------------------------------------\n";
                     inorderBSTPelamar(rootU);
                     cout << "-------------------------------------------------------\n";
